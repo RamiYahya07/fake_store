@@ -36,9 +36,9 @@ class HomeScreen extends StatelessWidget {
                 itemCount: products.length,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  mainAxisSpacing: 100,
+                  mainAxisSpacing: 50,
                   crossAxisSpacing: 10,
-                  childAspectRatio: 1.5,
+                  childAspectRatio: 0.75,
                 ),
                 itemBuilder: (context, i) {
                   return CustomCard(product: products[i]);

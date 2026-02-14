@@ -7,11 +7,16 @@ class CustomCard extends StatelessWidget {
   ProductModel product;
   @override
   Widget build(BuildContext context) {
-    return Material(
-      child: InkWell(
-        onTap: () {
-          Navigator.pushNamed(context, ProductDetailsScreen.id,arguments:product);
-        },
+    return GestureDetector(
+      onTap: () {
+        Navigator.pushNamed(
+          context,
+          ProductDetailsScreen.id,
+          arguments: product,
+        );
+      },
+      child: SizedBox(
+        height: 200,
         child: Stack(
           clipBehavior: Clip.none,
           children: [
@@ -19,23 +24,32 @@ class CustomCard extends StatelessWidget {
               decoration: BoxDecoration(
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.grey.withOpacity(.2),
-                    blurRadius: 40,
-                    spreadRadius: 0,
+                    color: Colors.grey.withValues(alpha: 0.1),
+                    blurRadius: 50,
+                    spreadRadius: 20,
                     offset: Offset(10, 10),
                   ),
                 ],
               ),
               child: Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 elevation: 10,
                 color: Colors.white,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 16,
+                  ),
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        product.title.substring(0, 10),
+                        product.title.length > 10
+                            ? product.title.substring(0, 10)
+                            : product.title,
                         style: TextStyle(color: Colors.grey, fontSize: 16),
                       ),
                       SizedBox(height: 3),
@@ -50,12 +64,9 @@ class CustomCard extends StatelessWidget {
                               fontSize: 16,
                             ),
                           ),
-                          IconButton(
-                            onPressed: () {},
-                            icon: Icon(
-                              Icons.favorite_border_outlined,
-                              color: Colors.red,
-                            ),
+                          Icon(
+                            Icons.favorite_border_outlined,
+                            color: Colors.red,
                           ),
                         ],
                       ),
@@ -65,7 +76,7 @@ class CustomCard extends StatelessWidget {
               ),
             ),
             Positioned(
-              top: -60,
+              top: 10,
               right: 32,
               child: Image.network(product.image, height: 100, width: 100),
             ),

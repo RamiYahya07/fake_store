@@ -15,7 +15,7 @@ class AddProduct {
       url: '$baseUrl/products',
       body: {
         'title': title,
-        'price': price,
+        'price': price.toString(),
         'description': description,
         'image': image,
         'category': category,

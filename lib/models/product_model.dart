@@ -2,7 +2,7 @@ import 'package:fake_store/models/rating_model.dart';
 
 class ProductModel {
   final int id;
-  final int price;
+  final double price;
   final String title;
   final String description;
   final String image;
@@ -21,12 +21,14 @@ class ProductModel {
   factory ProductModel.fromJson(jsonData) {
     return ProductModel(
       id: jsonData['id'],
-      price: jsonData['price'],
+      price: double.parse(jsonData['price'].toString()),
       title: jsonData['title'],
       category: jsonData['category'],
       description: jsonData['description'],
       image: jsonData['image'],
-      rating: RatingModel.fromJson(jsonData['rating']),
+      rating: jsonData['rating'] != null
+          ? RatingModel.fromJson(jsonData['rating'])
+          : RatingModel(rate: 0.0, count: 0),
     );
   }
 }

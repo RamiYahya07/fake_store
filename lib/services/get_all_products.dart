@@ -1,6 +1,6 @@
 import 'package:fake_store/constants.dart';
 import 'package:fake_store/helper/api.dart';
-import 'package:fake_store/models/product_model.dart';
+import 'package:fake_store/models/product_model.dart';  
 
 class GetAllProductsService {
   Future<List<ProductModel>> getAllProducts() async {
